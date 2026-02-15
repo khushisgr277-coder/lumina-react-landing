@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina | Design the Future</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --primary: #8B5CF6;
+            --secondary: #D946EF;
+            --accent: #0EA5E9;
+            --bg: #030712;
+            --card-bg: rgba(17, 24, 39, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: #f8fafc;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .mesh-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background:
+                radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(217, 70, 239, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.15) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+        }
+
+        .glass {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mesh-gradient"></div>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const Navbar = () => {
+            const [isScrolled, setIsScrolled] = useState(false);
+            useEffect(() => {
+                const handleScroll = () => setIsScrolled(window.scrollY > 50);
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+            return (
+                <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${isScrolled ? 'glass py-3 shadow-2xl' : 'bg-transparent py-6'}`}>
+                    <div className="container mx-auto px-6 flex justify-between items-center">
+                        <div className="flex items-center gap-2 group cursor-pointer">
+                            <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center group-hover:rotate-12 transition-transform duration-300">
+                                <i data-lucide="sparkles" className="text-white w-6 h-6"></i>
+                            </div>
+                            <span className="text-2xl font-bold tracking-tight font-display">Lumina</span>
+                        </div>
+                        <div className="hidden md:flex items-center gap-10">
+                            {['Home', 'About', 'Features', 'Contact'].map((item) => (
+                                <a key={item} href={item === 'Home' ? '#' : `#${item.toLowerCase()}`} className="text-sm font-medium text-gray-300 hover:text-white transition-colors relative group">
+                                    {item}
+                                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-500 transition-all group-hover:w-full"></span>
+                                </a>
+                            ))}
+                            <button className="btn-primary px-6 py-2.5 rounded-xl text-sm font-bold text-white shadow-lg">Get Started</button>
+                        </div>
+                    </div>
+                </nav>
+            );
+        };
+
+        const Hero = () => {
+            const heroRef = useRef(null);
+            useEffect(() => {
+                gsap.from(".hero-content > *", { y: 40, opacity: 0, duration: 1, stagger: 0.2, ease: "power4.out" });
+            }, []);
+            return (
+                <section ref={heroRef} className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+                    <div className="container mx-auto px-6 relative z-10 text-center hero-content">
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-white/10 mb-8 mx-auto">
+                            <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                            <span className="text-xs font-semibold uppercase tracking-widest text-indigo-400">Discover Lumina 2.0</span>
+                        </div>
+                        <h1 className="text-5xl md:text-8xl font-extrabold mb-8 tracking-tighter leading-[1.1]">
+                            Crafting Digital <br />
+                            <span className="bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent italic">Masterpieces</span>
+                        </h1>
+                        <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed font-medium">
+                            Empower your creative workflow with our next-gen platform. Built for visionaries who demand excellence.
+                        </p>
+                        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
+                            <button className="w-full sm:w-auto btn-primary px-8 py-4 rounded-2xl text-lg font-bold flex items-center justify-center gap-2 text-white shadow-xl">
+                                Start Building Now <i data-lucide="arrow-right" className="w-5 h-5"></i>
+                            </button>
+                        </div>
+                        <div className="mt-10 relative max-w-4xl mx-auto group">
+                            <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-[2.5rem] blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+                            <div className="relative glass rounded-[2rem] p-3 border-white/5">
+                                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200&h=600" className="rounded-[1.5rem] w-full shadow-2xl" />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const Features = () => (
+            <section id="features" className="py-32">
+                <div className="container mx-auto px-6">
+                    <div className="text-center mb-20">
+                        <h2 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">Supercharged Features</h2>
+                        <p className="text-xl text-gray-400 max-w-2xl mx-auto">Everything you need to scale your creative output.</p>
+                    </div>
+                    <div className="grid md:grid-cols-3 gap-8">
+                        {[
+                            { icon: "zap", title: "Hyper Speed", desc: "Lightning-fast performance with optimized architecture." },
+                            { icon: "layers", title: "Infinite Layers", desc: "Create complex designs with ease using nested systems." },
+                            { icon: "shield-check", title: "Enterprise Security", desc: "Bank-grade encryption ensures your property stays yours." }
+                        ].map((f, i) => (
+                            <div key={i} className="glass p-8 rounded-3xl hover:bg-white/5 transition-all group">
+                                <div className="w-14 h-14 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-6 border border-indigo-500/20">
+                                    <i data-lucide={f.icon} className="text-indigo-400 w-7 h-7"></i>
+                                </div>
+                                <h3 className="text-2xl font-bold mb-4 font-display">{f.title}</h3>
+                                <p className="text-gray-400">{f.desc}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        );
+
+        const About = () => (
+            <section id="about" className="py-32 bg-white/5 backdrop-blur-sm border-y border-white/5">
+                <div className="container mx-auto px-6 flex flex-col lg:flex-row items-center gap-20">
+                    <div className="lg:w-1/2">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800&h=800" className="rounded-3xl shadow-2xl border border-white/10" />
+                    </div>
+                    <div className="lg:w-1/2">
+                        <h2 className="text-4xl md:text-6xl font-extrabold mb-8 tracking-tight">Redefining <span className="text-indigo-500">design.</span></h2>
+                        <p className="text-xl text-gray-400 mb-8 leading-relaxed">What if design tools were as intelligent as the designers using them? We help millions turn ideas into reality.</p>
+                        <button className="glass px-8 py-4 rounded-2xl text-lg font-bold hover:bg-white/10 transition-all">Learn Our Story</button>
+                    </div>
+                </div>
+            </section>
+        );
+
+        const Footer = () => (
+            <footer id="contact" className="py-20 border-t border-white/5">
+                <div className="container mx-auto px-6 text-center">
+                    <div className="flex items-center justify-center gap-2 mb-8">
+                        <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center"><i data-lucide="sparkles" className="text-white w-6 h-6"></i></div>
+                        <span className="text-2xl font-bold tracking-tight font-display text-white">Lumina</span>
+                    </div>
+                    <p className="text-gray-500 text-sm">© 2026 Lumina Design Systems Inc. Built with Precision.</p>
+                </div>
+            </footer>
+        );
+
+        const App = () => {
+            useEffect(() => { lucide.createIcons(); }, []);
+            return (
+                <div className="min-h-screen relative">
+                    <Navbar />
+                    <main><Hero /><Features /><About /></main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+
+</html>
